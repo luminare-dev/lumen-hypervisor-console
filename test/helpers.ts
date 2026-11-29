@@ -38,6 +38,7 @@ export async function startHarness(env: Record<string, string> = {}, mockOpts: {
         base: `http://127.0.0.1:${probe}`,
         audit,
         async close() {
+            app.close();
             server.closeAllConnections();
             mockServer.closeAllConnections();
             await Promise.all([close(server), close(mockServer)]);
