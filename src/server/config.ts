@@ -28,6 +28,7 @@ export interface Config {
     sessionIdleMs: number;
     sessionMaxMs: number;
     ticketRenewMs: number;
+    loginAttemptsPerIp: number;
     auditLog: string;
     webDir: string;
 }
@@ -165,6 +166,7 @@ export function loadConfig(env: Env = process.env): Config {
         sessionIdleMs: int('LUMEN_SESSION_IDLE_MINUTES', 30, 5, 240) * 60_000,
         sessionMaxMs: int('LUMEN_SESSION_MAX_HOURS', 12, 1, 72) * 3_600_000,
         ticketRenewMs: int('LUMEN_TICKET_RENEW_SECONDS', 900, 5, 5400) * 1000,
+        loginAttemptsPerIp: int('LUMEN_LOGIN_ATTEMPTS_PER_IP', 20, 1, 10000),
         auditLog: get('LUMEN_AUDIT_LOG', '-'),
         webDir: resolve(get('LUMEN_WEB_DIR', 'web/dist')),
     };

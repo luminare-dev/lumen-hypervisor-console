@@ -431,7 +431,7 @@ export class App {
     // --- login ---------------------------------------------------------------------------
 
     private async login(ctx: Ctx): Promise<LoginResponse> {
-        const wait = this.limiter.hit(`login-ip:${ctx.ip}`, LIMITS.loginPerIp);
+        const wait = this.limiter.hit(`login-ip:${ctx.ip}`, { ...LIMITS.loginPerIp, max: this.config.loginAttemptsPerIp });
         if (wait) {
             this.audit.log({ action: 'login', result: 'limited', ip: ctx.ip });
             throw new HttpError(429, 'rate_limited', 'too many login attempts', { 'Retry-After': String(wait) });
@@ -839,6 +839,15 @@ export class App {
         const lines = (Array.isArray(log) ? log : [])
             .filter(isObject)
             .map((l) => (typeof l.t === 'string' ? l.t.slice(0, 1000) : ''));
-        return { task: toTask({ ...(isObject(status) ? status : {}), upid }), log: lines };
+        // The status endpoint says running/stopped and puts the result in exitstatus.
+        const st = isObject(status) ? status : {};
+        const stopped = st.status === 'stopped';
+        const task = toTask({
+            ...st,
+            upid,
+            status: stopped ? (typeof st.exitstatus === 'string' ? st.exitstatus : 'unknown') : 'running',
+            endtime: stopped ? (typeof st.endtime === 'number' ? st.endtime : 1) : 0,
+        });
+        return { task, log: lines };
     }
 }

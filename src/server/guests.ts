@@ -135,16 +135,13 @@ export function hardwareFromConfig(config: unknown, type: GuestType): Hardware {
                 media,
             });
         } else if (NET_KEY.test(key)) {
-            const { first, opts } = propertyString(value);
+            const { opts } = propertyString(value);
             if (type === 'qemu') {
-                const [model = '', mac = ''] = first.split('=');
+                // "virtio=BC:24:...,bridge=vmbr0": the first item is model=mac.
+                const [model = '', mac = ''] = (value.split(',')[0] ?? '').split('=');
                 nets.push({ key, model, mac, bridge: opts.bridge ?? '', firewall: opts.firewall === '1', ip: '' });
             } else {
-                const all = { ...opts };
-                if (first.includes('=')) {
-                    const [k = '', v = ''] = first.split('=');
-                    all[k] = v;
-                }
+                const all = opts;
                 nets.push({
                     key,
                     model: all.name ?? '',
