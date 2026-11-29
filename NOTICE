@@ -1,0 +1,32 @@
+Lumen Hypervisor Console
+Copyright 2026 Paul Pasaurek
+
+The source code in this repository is licensed under Apache-2.0 (see the
+LICENSE file). That licence covers the code only.
+
+The names "Luminare Development" and "Luminare", the Luminare logo and mark,
+the name and logo of this project, the README header images, the social
+preview image and all files in docs/brand/ are not licensed under Apache-2.0
+or under any other licence in this repository. No permission is granted to
+use them, except as required for reasonable and customary use in describing
+the origin of the work and reproducing the content of this NOTICE file.
+
+The images in docs/brand/ contain text set in the Sora typeface, converted to
+outlines. Sora is Copyright 2019 The Sora Project Authors and is licensed
+under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+The font keeps its own licence.
+
+Proxmox VE
+This repository contains no code of Proxmox VE (no ExtJS UI, no widget
+toolkit, no Yew code). The console talks to the Proxmox VE API only.
+"Proxmox" is a registered trademark of Proxmox Server Solutions GmbH; it is
+used here only to say which software the console works with. Not affiliated
+with or endorsed by Proxmox Server Solutions GmbH.
+
+Web app dependencies (installed at build time, bundled into web/dist, not
+part of this repository): React and React DOM (MIT), noVNC (MPL-2.0; its
+source is available at https://github.com/novnc/noVNC), xterm.js and its fit
+addon (MIT).
+
+web/public/fonts/lumen-sora.woff is the Sora typeface (SIL Open Font License
+1.1, see web/public/fonts/Sora-OFL.txt).
