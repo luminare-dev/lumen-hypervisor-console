@@ -63,6 +63,10 @@ updates:
       prefix: build
       include: scope
     labels: [dependencies]
+    ignore:
+      # Stay on Node LTS (even majors); odd majors like 25 are short-lived "Current" releases.
+      - dependency-name: "node"
+        versions: ["25.x", "27.x", "29.x"]
 
   - package-ecosystem: docker-compose
     directories: [/deploy]
