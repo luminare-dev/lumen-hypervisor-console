@@ -1,0 +1,11 @@
+{
+  "repository": "luminare-dev/lumen-hydrodactyl-theme",
+  "commit": "60ecb11a483f8f46a1891ecad7aad0b4ed0bc3de",
+  "files": {
+    "overlay/files/resources/scripts/lumen/core.ts": "ce28d0245374c8456eb83ae84113fde34a4b33bcda63e5e2a3f6d9fbf6a170c1",
+    "overlay/files/resources/lumen/presets/luminare.json": "2523c0e33893a3788e81f4409428a7d3d32bfa52cb25c8193b5567395ca57c93",
+    "overlay/files/resources/lumen/presets/graphite.json": "fb5e932ede678316e30715c60bb1dae868c9ff40aa5b143b739c7179b92f9974",
+    "overlay/files/resources/lumen/presets/aurora.json": "6dc0ba571e756389d71614311446b94fe26b076d3040e2362fff1931d69dfb96",
+    "overlay/files/resources/lumen/presets/contrast.json": "6ffb572c06e755845f0efbfbac85ecc8f9059803b8f0160c0e880de9e86d90f8"
+  }
+}

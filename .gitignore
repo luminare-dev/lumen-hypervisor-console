@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Node and build output
+node_modules/
+web/dist/
+dist/
+test-results/
+playwright-report/
+screenshots/
+# Never commit environment files or audit logs
+.env
+.env.*
+!.env.example
+*.audit.log
+.scratch/
