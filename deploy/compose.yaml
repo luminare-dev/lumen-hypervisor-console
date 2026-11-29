@@ -1,0 +1,22 @@
+# Lumen Hypervisor Console behind a reverse proxy (docs/install.md).
+# The port is bound to 127.0.0.1 only: TLS ends at the proxy (deploy/nginx.conf or apache.conf).
+services:
+  console:
+    image: ghcr.io/luminare-dev/lumen-hypervisor-console:latest
+    restart: unless-stopped
+    env_file: console.env
+    ports:
+      - "127.0.0.1:8080:8080"
+    # Optional: the PVE CA (cp /etc/pve/pve-root-ca.pem on a node) for PVE_CA_FILE.
+    # volumes:
+    #   - ./pve-root-ca.pem:/etc/lumen/pve-root-ca.pem:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

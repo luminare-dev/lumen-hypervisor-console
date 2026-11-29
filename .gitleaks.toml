@@ -1,0 +1,24 @@
+# gitleaks configuration: the built-in rules plus Proxmox VE credentials.
+# Run locally:  gitleaks git --redact --config .gitleaks.toml .
+title = "lumen-hypervisor-console gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "pve-api-token"
+description = "Proxmox VE API token (PVEAPIToken=user@realm!tokenid=<uuid>)"
+regex = '''PVEAPIToken=[^\s!=]+@[A-Za-z0-9._-]+![A-Za-z0-9._-]+[=:]([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})'''
+secretGroup = 1
+keywords = ["pveapitoken"]
+
+  [[rules.allowlists]]
+  description = "documentation placeholders made of zeros or x"
+  regexes = ['''^0{8}-0{4}-0{4}-0{4}-0{12}$''']
+
+[[rules]]
+id = "pve-ticket"
+description = "Proxmox VE login ticket (PVE:user@realm:time::signature); valid for two hours"
+regex = '''\b(PVE:[^\s:]+@[A-Za-z0-9._-]+:[0-9A-F]{8}::[A-Za-z0-9+/=_-]{60,})'''
+secretGroup = 1
+keywords = ["pve:"]

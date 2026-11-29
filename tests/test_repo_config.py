@@ -79,12 +79,13 @@ class GitleaksConfigTest(unittest.TestCase):
         def rand(n: int) -> str:
             return "".join(secrets.choice(string.ascii_letters + string.digits) for _ in range(n))
 
-        key = f"cfxk_{rand(20)}_{rand(6)}"
+        uuid = "-".join(secrets.token_hex(n) for n in (4, 2, 2, 2, 6))
         tmp = temp_dir("gl-test-")
-        (tmp / "server.cfg").write_text(f'sv_licenseKey "{key}"\n', encoding="utf-8")
-        (tmp / "txadmin.env").write_text(f"TXHOST_API_TOKEN={secrets.token_hex(16)}\n", encoding="utf-8")
+        (tmp / "client.env").write_text(f"PVE_AUTH=PVEAPIToken=console@pve!ro={uuid}\n", encoding="utf-8")
+        sig = rand(80)
+        (tmp / "log.txt").write_text(f"cookie PVE:alice@pve:6750ABCD::{sig}\n", encoding="utf-8")
         found = set(self.scan(tmp))
-        self.assertTrue({"cfx-server-key", "txadmin-api-token"} <= found, found)
+        self.assertTrue({"pve-api-token", "pve-ticket"} <= found, found)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,114 @@
+# Caller: lint, tests and the full-history secret scan on every pull request and push to main,
+# plus the project jobs:
+#   web     npm ci, shared token check, type check, node tests (unit + integration against the
+#           mock PVE API), web build, Playwright end-to-end tests and screenshots;
+#   docker  image build and a smoke test of the image against the mock PVE API.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    uses: ./.github/workflows/reusable-ci.yml
+    permissions:
+      contents: read
+
+  secrets:
+    uses: ./.github/workflows/reusable-gitleaks.yml
+    permissions:
+      contents: read
+
+  web:
+    name: web
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    env:
+      CI: "1"
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js (version from .nvmrc)
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install the locked dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Shared token code matches shared.lock (offline and at the source commit)
+        run: python3 scripts/check_shared.py fetch
+
+      - name: Type check, unit and integration tests, web build
+        run: npm run check
+
+      - name: Pinned Chromium for Playwright (version from the lockfile)
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: npm run e2e -- e2e/app.spec.ts
+
+      - name: Screenshots for the visual check (dark and light)
+        if: ${{ !cancelled() }}
+        env:
+          SCREENSHOTS: "1"
+        run: npx playwright test e2e/screenshots.spec.ts
+
+      - name: Keep the screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots
+          path: screenshots/
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Keep the Playwright traces of failed tests
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-traces
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  docker:
+    name: docker
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js (for the mock PVE API)
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Build the image
+        run: |
+          docker build --pull -t lumen-hypervisor-console:ci .
+          docker image inspect lumen-hypervisor-console:ci --format 'size: {{.Size}} bytes, user: {{.Config.User}}'
+          docker run --rm lumen-hypervisor-console:ci --version
+
+      - name: Smoke test against the mock PVE API
+        run: bash ci/docker-smoke.sh

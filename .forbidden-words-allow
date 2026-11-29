@@ -16,3 +16,8 @@ tests/test_forbidden_words.py | * | test sentences that must trigger the rules
 tests/test_check_pr_title.py | * | test titles that must be rejected for their wording
 scripts/set_byline.py | placeholder | prints the names of the placeholders to fill again after a brand swap
 LICENSE | sell | the licence grants the right to "sell copies" of the software
+package-lock.json | funding | npm copies each dependency's "funding" metadata into the lockfile; generated, not project text
+package-lock.json | funding-platform | the same npm metadata holds third-party maintainers' funding URLs; none of them is ours
+package-lock.json | sponsor | the same npm metadata contains github.com/sponsors URLs of third-party maintainers
+web/public/fonts/Sora-OFL.txt | sell | the unchanged SIL Open Font License text grants the right to sell the font
+web/public/fonts/Sora-OFL.txt | product-host | the unchanged SIL Open Font License text links scripts.sil.org, the licence's home
