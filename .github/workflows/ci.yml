@@ -58,13 +58,14 @@ jobs:
         run: npm run check
 
       - name: Pinned Chromium for Playwright (version from the lockfile)
+        id: browsers
         run: npx playwright install --with-deps chromium
 
       - name: End-to-end tests
         run: npm run e2e -- e2e/app.spec.ts
 
       - name: Screenshots for the visual check (dark and light)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         env:
           SCREENSHOTS: "1"
         run: npx playwright test e2e/screenshots.spec.ts

@@ -603,7 +603,7 @@ export class MockPve {
             return this.data.guests
                 .filter((g) => this.privs(user, `/vms/${g.vmid}`).has('VM.Audit'))
                 .map((g) => this.resource(g))
-                .filter((r) => !p.type || p.type === 'vm');
+                .filter(() => !p.type || p.type === 'vm');
         }
         if (method === 'GET' && path === '/cluster/tasks') {
             const sysAudit = this.privs(user, '/').has('Sys.Audit');

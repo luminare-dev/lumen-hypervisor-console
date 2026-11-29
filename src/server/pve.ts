@@ -49,10 +49,10 @@ export class PinnedAgent extends https.Agent {
         this.caPem = opts.ca;
     }
 
-    override createConnection(options: tls.ConnectionOptions, callback?: (err: Error | null, socket?: Duplex) => void): Duplex | undefined {
+    override createConnection(options: https.RequestOptions, callback?: (err: Error | null, stream: Duplex) => void): Duplex | undefined {
         const pinOnly = this.pins.length > 0 && !this.caPem;
         const socket = tls.connect({
-            ...options,
+            ...(options as tls.ConnectionOptions),
             ...(this.caPem ? { ca: this.caPem } : {}),
             rejectUnauthorized: !pinOnly,
         });
@@ -62,7 +62,7 @@ export class PinnedAgent extends https.Agent {
             done = true;
             if (err) {
                 socket.destroy();
-                callback?.(err);
+                callback?.(err, socket);
             } else callback?.(null, socket);
         };
         socket.once('secureConnect', () => {
