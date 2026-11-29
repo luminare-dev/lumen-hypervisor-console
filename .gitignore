@@ -8,7 +8,7 @@ web/dist/
 dist/
 test-results/
 playwright-report/
-screenshots/
+/screenshots/
 # Never commit environment files or audit logs
 .env
 .env.*
