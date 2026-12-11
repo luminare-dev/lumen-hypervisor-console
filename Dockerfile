@@ -1,7 +1,7 @@
 # Lumen Hypervisor Console: one Node.js process (no runtime npm dependencies) plus the built web app.
 # Base image pinned by digest (node:24-slim, read from Docker Hub on 2026-11-29); Dependabot keeps
 # it current.
-FROM node:25-slim@sha256:81db02c4b671288a03915da9534dbd54f96d0e7c24d80ccc54f5b36b2e684370 AS web
+FROM node:26-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS web
 WORKDIR /build
 COPY package.json package-lock.json .npmrc ./
 RUN npm ci --ignore-scripts --no-audit --no-fund
@@ -10,7 +10,7 @@ COPY src/shared ./src/shared
 COPY web ./web
 RUN npx vite build --config vite.config.ts
 
-FROM node:25-slim@sha256:81db02c4b671288a03915da9534dbd54f96d0e7c24d80ccc54f5b36b2e684370
+FROM node:26-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389
 ENV NODE_ENV=production \
     LUMEN_LISTEN=0.0.0.0:8080 \
     LUMEN_WEB_DIR=/app/web/dist
