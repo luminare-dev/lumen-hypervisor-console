@@ -6,47 +6,45 @@ import { ApiError } from './api.ts';
 import { useI18n } from './i18n.tsx';
 import type { Key, Lang } from './i18n.tsx';
 
-// --- icons (24px stroke icons, drawn for this app) -------------------------------------------
+// --- icons (Lumen Icons font glyphs) -------------------------------------------------------
 
-const PATHS: Record<string, string> = {
-    play: 'M8 5.5v13l10.5-6.5z',
-    power: 'M12 3v8M6.4 6.6a8 8 0 1 0 11.2 0',
-    reboot: 'M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5',
-    stop: 'M7 7h10v10H7z',
-    reset: 'M4 12a8 8 0 1 0 2.3-5.6M4 4v4.5h4.5M12 9v3l2 2',
-    terminal: 'M4 5h16v14H4zM8 10l2.5 2L8 14M12.5 14H16',
-    camera: 'M4 8h3l1.5-2h7L17 8h3v11H4zM12 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
-    archive: 'M4 5h16v4H4zM5.5 9v10h13V9M10 13h4',
-    disc: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
-    chip: 'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4',
-    list: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
-    chart: 'M4 19V5M4 19h16M8 15l3-4 3 2 4-6',
-    lock: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z',
-    search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',
-    back: 'M15 5l-7 7 7 7',
-    logout: 'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10',
-    sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
-    moon: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z',
-    check: 'M5 12.5l4.5 4.5L19 7.5',
-    alert: 'M12 4l9 16H3zM12 10v4M12 17h.01',
-    x: 'M6 6l12 12M18 6L6 18',
-    refresh: 'M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5',
-    trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
-    undo: 'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',
-    eject: 'M12 5l7 8H5zM5 17h14v2H5z',
-    expand: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
-    keyboard: 'M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M8 14h8',
-    server: 'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',
-    box: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',
-    settings: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+const GLYPHS: Record<string, string> = {
+    play: 'play',
+    power: 'power',
+    reboot: 'refresh',
+    stop: 'stop',
+    reset: 'reset',
+    terminal: 'terminal',
+    camera: 'camera',
+    archive: 'archive',
+    disc: 'vinyl',
+    chip: 'cpu',
+    list: 'list',
+    chart: 'chart-line',
+    lock: 'lock',
+    search: 'search',
+    back: 'chevron-left',
+    logout: 'log-out',
+    sun: 'sun',
+    moon: 'moon',
+    check: 'check',
+    alert: 'warning',
+    x: 'x',
+    refresh: 'refresh',
+    trash: 'trash',
+    undo: 'history',
+    eject: 'upload',
+    expand: 'fullscreen',
+    keyboard: 'command',
+    server: 'server',
+    box: 'package',
+    settings: 'settings',
 };
 
-export function Icon({ name, size = 18 }: { name: keyof typeof PATHS | string; size?: number }) {
-    return (
-        <svg className="icon" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d={PATHS[name] ?? ''} fill={name === 'play' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-    );
+export function Icon({ name, size = 18 }: { name: keyof typeof GLYPHS | string; size?: number }) {
+    const glyph = GLYPHS[name] ?? name;
+    const solid = name === 'play' ? ' li-solid' : '';
+    return <span className={`icon li li-${glyph}${solid}`} style={{ fontSize: size }} aria-hidden="true" />;
 }
 
 // --- formatting ----------------------------------------------------------------------------
