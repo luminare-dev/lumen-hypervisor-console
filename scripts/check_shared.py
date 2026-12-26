@@ -20,6 +20,8 @@ import hashlib
 import json
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -61,12 +63,30 @@ def verify(lock: dict) -> list[str]:
     return problems
 
 
+def _download(url: str) -> bytes:
+    last_err: Exception | None = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(url, timeout=30) as response:  # noqa: S310 (fixed https URL)
+                return response.read()
+        except urllib.error.HTTPError as err:
+            if err.code not in (429, 500, 502, 503, 504) or attempt == 3:
+                raise
+            last_err = err
+        except urllib.error.URLError as err:
+            if attempt == 3:
+                raise
+            last_err = err
+        time.sleep(2 ** attempt)
+    assert last_err is not None
+    raise last_err
+
+
 def fetch(lock: dict) -> list[str]:
     problems = []
     for source in FILES.values():
         url = f"https://raw.githubusercontent.com/{SOURCE_REPO}/{lock['commit']}/{source}"
-        with urllib.request.urlopen(url, timeout=30) as response:  # noqa: S310 (fixed https URL)
-            data = response.read()
+        data = _download(url)
         if sha(data) != lock["files"].get(source):
             problems.append(f"{source}: shared.lock does not match {SOURCE_REPO}@{lock['commit'][:7]}")
     return problems
