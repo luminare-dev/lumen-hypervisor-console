@@ -532,7 +532,7 @@ select:focus {
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    padding: 0.6rem clamp(1rem, 3vw, 2rem);
+    padding: calc(0.6rem + env(safe-area-inset-top)) max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-right)) 0.6rem max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-left));
     background: color-mix(in srgb, var(--lumen-surface) 85%, transparent);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
@@ -651,7 +651,7 @@ select:focus {
     width: 100%;
     max-width: var(--lumen-content-max, 1440px);
     margin: 0 auto;
-    padding: clamp(1rem, 3vw, 2rem);
+    padding: clamp(1rem, 3vw, 2rem) max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-right)) clamp(1rem, 3vw, 2rem) max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-left));
 }
 
 .footer {
@@ -659,7 +659,7 @@ select:focus {
     flex-wrap: wrap;
     gap: 0.5rem 1.5rem;
     justify-content: space-between;
-    padding: 1rem clamp(1rem, 3vw, 2rem);
+    padding: 1rem max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-right)) calc(1rem + env(safe-area-inset-bottom)) max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-left));
     border-top: 1px solid var(--line);
 }
 
@@ -740,7 +740,7 @@ select:focus {
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
     gap: var(--gap);
 }
 
@@ -1160,7 +1160,7 @@ select:focus {
 
 .two-col {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: var(--gap);
 }
 
@@ -1295,8 +1295,8 @@ select:focus {
 
 .toasts {
     position: fixed;
-    right: 1rem;
-    bottom: 1rem;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
     z-index: 50;
     display: grid;
     gap: 0.5rem;
@@ -1363,6 +1363,21 @@ select:focus {
 
     .table .actions .btn span {
         display: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .main {
+        padding: 0.85rem;
+    }
+
+    .login-panel {
+        padding: 1.35rem;
+    }
+
+    .segmented {
+        max-width: 100%;
+        overflow-x: auto;
     }
 }
 
