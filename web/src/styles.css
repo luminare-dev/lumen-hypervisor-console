@@ -651,7 +651,7 @@ select:focus {
     width: 100%;
     max-width: var(--lumen-content-max, 1440px);
     margin: 0 auto;
-    padding: clamp(1rem, 3vw, 2rem);
+    padding: clamp(1rem, 3vw, 2rem) max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-right)) clamp(1rem, 3vw, 2rem) max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-left));
 }
 
 .footer {
